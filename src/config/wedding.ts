@@ -1,6 +1,6 @@
 /**
  * Centralized Royal Wedding Invitation Configuration
- * Suhas K & Rithika Borana · 24 January 2027 · Serenity Grove, Mysore
+ * Suhas & Rithika · 24 January 2027 · Serenity Grove, Mysore
  */
 
 export const RSVP_ENDPOINT: string =
@@ -16,9 +16,9 @@ export const MUSIC_ASSET_PATH: string = '';
 export const WEDDING_CONFIG = {
   tagline: 'Two hearts, two families, two beautiful traditions — one forever.',
   couple: {
-    groomFullName: 'Suhas K',
-    brideFullName: 'Rithika Borana',
-    groomShort: 'Suhas K',
+    groomFullName: 'Suhas',
+    brideFullName: 'Rithika',
+    groomShort: 'Suhas',
     brideShort: 'Rithika',
     groomHeritage: 'Maharashtrian Heritage',
     brideHeritage: 'Rajasthani Heritage',
@@ -62,7 +62,7 @@ export const WEDDING_CONFIG = {
     targetIsoIst: '2027-01-24T11:20:00+05:30',
     startedHeading: 'The Celebration Has Begun',
     startedMessage:
-      'With gratitude and joy, Suhas K & Rithika Borana welcome you to Serenity Grove, Mysore.',
+      'With gratitude and joy, Suhas & Rithika welcome you to Mysore.',
   },
   venue: {
     eyebrow: 'Venue & Directions',
@@ -79,14 +79,14 @@ export const WEDDING_CONFIG = {
   },
   calendar: {
     buttonLabel: 'Add to My Calendar',
-    eventTitle: 'Wedding of Suhas K & Rithika Borana',
+    eventTitle: 'Wedding of Suhas & Rithika',
     startIsoIst: '2027-01-24T11:20:00+05:30',
     endIsoIst: '2027-01-24T15:00:00+05:30',
     timezone: 'Asia/Kolkata',
     location:
       'Serenity Grove, Mysore, near the base of Chamundi Hill, Karnataka, India.',
     description:
-      'Join us to celebrate the wedding of Suhas K and Rithika Borana. Muhurtham at 11:20 AM, followed by the reception from 12:00 PM onwards.',
+      'Join us to celebrate the wedding of Suhas and Rithika. Muhurtham at 11:20 AM, followed by the reception from 12:00 PM onwards.',
   },
   rsvp: {
     eyebrow: 'Kindly Respond',

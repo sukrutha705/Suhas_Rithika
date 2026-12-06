@@ -7,7 +7,6 @@ import { EventDetailsSection } from './components/EventDetails/EventDetailsSecti
 import { ClosingSection } from './components/Footer/ClosingSection';
 import { HeroSection } from './components/Hero/HeroSection';
 import { LoveStorySection } from './components/LoveStory/LoveStorySection';
-import { MusicToggle } from './components/MusicToggle/MusicToggle';
 import {
   PetalEffect,
   type FloralPhase,
@@ -66,8 +65,6 @@ export const App: React.FC = () => {
 
       <ClosingSection />
 
-      {/* Persistent unobtrusive music control */}
-      <MusicToggle />
     </div>
   );
 };

@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { MapPin } from 'lucide-react';
 import { WEDDING_CONFIG } from '../../config/wedding';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { ToranDivider } from '../Ornaments/CulturalOrnaments';
@@ -15,7 +14,7 @@ interface EventCardProps {
 
 const EventCard: React.FC<EventCardProps> = ({ event, number }) => (
   <article className="event-panel royal-event-card relative isolate flex h-full min-w-0 flex-col overflow-hidden rounded-sm text-center">
-    <div className="relative z-10 flex flex-1 flex-col items-center px-6 py-7 text-center sm:px-8 sm:py-8 lg:px-9 lg:py-9">
+    <div className="relative z-10 flex min-h-[320px] flex-1 flex-col items-center justify-evenly gap-y-3 px-6 py-7 text-center sm:px-8 sm:py-8 md:min-h-0 lg:px-9 lg:py-9">
       <span aria-hidden="true" className="royal-corner-ornament royal-corner-ornament-tl" />
       <span aria-hidden="true" className="royal-corner-ornament royal-corner-ornament-br" />
       <div className="flex flex-col items-center gap-3 text-center">
@@ -24,19 +23,15 @@ const EventCard: React.FC<EventCardProps> = ({ event, number }) => (
           {number}
         </RoyalMedallion>
       </div>
-      <h3 className="mt-1 text-center font-serif text-3xl font-medium leading-tight text-ivory-50 sm:text-4xl">
+      <h3 className="text-center font-serif text-3xl font-medium leading-tight text-ivory-50 sm:text-4xl">
         {event.title}
       </h3>
-      <p className="mx-auto mt-4 inline-flex w-fit max-w-full items-center justify-center border-y border-champagne-200/50 bg-burgundy-900/55 px-4 py-2 text-center font-display text-sm uppercase tracking-[0.14em] text-champagne-200 sm:text-base">
+      <p className="mx-auto inline-flex w-fit max-w-full items-center justify-center border-y border-champagne-200/50 bg-burgundy-900/55 px-4 py-2 text-center font-display text-sm uppercase tracking-[0.14em] text-champagne-200 sm:text-base">
         {event.time}
       </p>
-      <p className="mt-4 max-w-[38ch] text-center font-serif text-lg leading-relaxed text-ivory-50/80 sm:text-xl">
+      <p className="max-w-[38ch] text-center font-serif text-lg leading-relaxed text-ivory-50/80 sm:text-xl">
         {event.description}
       </p>
-      <div className="mt-auto flex flex-col items-center justify-center gap-2 border-t border-champagne-200/25 pt-5 text-center font-sans text-xs leading-relaxed tracking-wide text-ivory-50/65 sm:mt-6">
-        <MapPin className="h-4 w-4 shrink-0 text-champagne-200" aria-hidden="true" />
-        <span>{WEDDING_CONFIG.venue.fullName}</span>
-      </div>
     </div>
   </article>
 );

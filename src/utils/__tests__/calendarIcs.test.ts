@@ -14,9 +14,9 @@ describe('Wedding ICS event', () => {
     expect(unfolded).toContain('TZID:Asia/Kolkata\r\n');
     expect(unfolded).toContain('DTSTART;TZID=Asia/Kolkata:20270124T112000\r\n');
     expect(unfolded).toContain('DTEND;TZID=Asia/Kolkata:20270124T150000\r\n');
-    expect(unfolded).toContain('SUMMARY:Wedding of Suhas K & Rithika Borana\r\n');
+    expect(unfolded).toContain('SUMMARY:Wedding of Suhas & Rithika\r\n');
     expect(unfolded).toContain(
-      'DESCRIPTION:Join us to celebrate the wedding of Suhas K and Rithika Borana. Muhurtham at 11:20 AM\\, followed by the reception from 12:00 PM onwards.\\n\\nGoogle Maps: https://maps.app.goo.gl/U4LLonpAy93VYczm9?g_st=ac\r\n'
+      'DESCRIPTION:Join us to celebrate the wedding of Suhas and Rithika. Muhurtham at 11:20 AM\\, followed by the reception from 12:00 PM onwards.\\n\\nGoogle Maps: https://www.google.com/maps/place/The+Serenity+Grove\\,+295\\,+Maharanapratap+Road\\,+Nazarbad\\,+Mysuru\\,+Karnataka+570010/data=!4m2!3m1!1s0x3baf6f005f346d39:0x2fb727da39fa65e5!18m1!1e1\r\n'
     );
     expect(unfolded).toContain(
       'LOCATION:Serenity Grove\\, Mysore\\, near the base of Chamundi Hill\\, Karnataka\\, India.\r\n'

@@ -27,7 +27,7 @@ export const SaveTheDateSection: React.FC = () => (
           <span className="font-medium text-burgundy-900">
             Sunday, 24 January 2027 (11:20 AM â€“ 3:00 PM IST)
           </span>{' '}
-          at {WEDDING_CONFIG.venue.fullName}.
+          in {WEDDING_CONFIG.venue.city}.
         </p>
 
         <div className="mt-7 flex flex-col items-center gap-4">

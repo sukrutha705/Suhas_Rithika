@@ -63,7 +63,7 @@ export const LoveStorySection: React.FC = () => {
           <div className="border border-gold-antique/50 bg-ivory-50 p-1">
             <img
               src="/images/our-story-couple.jpeg"
-              alt="Suhas K and Rithika together"
+              alt="Suhas and Rithika together"
               className="block h-auto w-full border border-champagne-200/70 object-contain"
               loading="lazy"
               decoding="async"

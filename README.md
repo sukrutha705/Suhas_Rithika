@@ -1,6 +1,6 @@
-# Suhas K & Rithika Borana — The Royal Wedding Invitation
+# Suhas & Rithika — The Royal Wedding Invitation
 
-A bespoke luxury digital wedding invitation celebrating the union of **Suhas K** (Maharashtrian heritage) and **Rithika Borana** (Rajasthani heritage) on **Sunday, 24 January 2027** at **Serenity Grove, Mysore**.
+A bespoke luxury digital wedding invitation celebrating the union of **Suhas** (Maharashtrian heritage) and **Rithika** (Rajasthani heritage) on **Sunday, 24 January 2027** at **Serenity Grove, Mysore**.
 
 ---
 

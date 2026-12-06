@@ -1,5 +1,5 @@
 /**
- * Google Apps Script Web App for Suhas Hebbare & Rithika Borana Wedding RSVPs
+ * Google Apps Script Web App for Suhas & Rithika Wedding RSVPs
  *
  * Sheet columns written to the "RSVPs" tab:
  *   1. Timestamp (Asia/Kolkata)
@@ -24,7 +24,7 @@ var HEADERS = [
 function doGet() {
   return jsonResponse({
     ok: true,
-    service: 'Suhas Hebbare & Rithika Borana Wedding RSVP Endpoint',
+    service: 'Suhas & Rithika Wedding RSVP Endpoint',
   });
 }
 

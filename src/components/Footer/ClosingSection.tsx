@@ -46,7 +46,7 @@ export const ClosingSection: React.FC = () => {
         </div>
 
         <p className="mt-6 font-sans text-[11px] tracking-wide text-ivory-50/55">
-          {WEDDING_CONFIG.events.dateLabel} · {WEDDING_CONFIG.venue.fullName}
+          {WEDDING_CONFIG.events.dateLabel} · {WEDDING_CONFIG.venue.city}
         </p>
       </div>
     </footer>

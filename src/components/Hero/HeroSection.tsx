@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { WEDDING_CONFIG } from '../../config/wedding';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { LeheriyaBorderAccent, ToranDivider } from '../Ornaments/CulturalOrnaments';
-import { MughalArchFrame, RoyalBackdrop, RoyalCornerFlourishes } from '../Ornaments/RoyalDecorations';
+import { RoyalBackdrop, RoyalCornerFlourishes } from '../Ornaments/RoyalDecorations';
 
 interface HeroSectionProps {
   onParchmentProgress: (progress: number) => void;
@@ -142,8 +142,15 @@ const ParchmentReveal: React.FC<ParchmentRevealProps> = ({
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(255,255,255,0.2),transparent_58%)]" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-8 top-8 z-0 h-px bg-gradient-to-r from-transparent via-gold-antique/60 to-transparent sm:inset-x-14 sm:top-10" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-8 bottom-8 z-0 h-px bg-gradient-to-r from-transparent via-gold-antique/60 to-transparent sm:inset-x-14 sm:bottom-10" />
-          <MughalArchFrame variant="invitation" className="absolute inset-5 z-[1] text-gold-antique/65 sm:inset-8" />
           <RoyalCornerFlourishes className="z-[2]" />
+          <RoyalBackdrop
+            kind="botanical"
+            className="absolute left-2 top-[26%] z-[2] h-8 w-6 opacity-40"
+          />
+          <RoyalBackdrop
+            kind="botanical"
+            className="absolute right-2 top-[26%] z-[2] h-8 w-6 -scale-x-100 opacity-40"
+          />
 
           <div className="relative z-10 flex w-full flex-col items-center">
             <div className="invitation-reveal relative flex h-[100px] w-[114px] items-center justify-center drop-shadow-[0_8px_18px_rgba(90,67,35,0.2)] sm:h-[130px] sm:w-[144px]">
@@ -156,28 +163,28 @@ const ParchmentReveal: React.FC<ParchmentRevealProps> = ({
               />
             </div>
 
-            <p className="invitation-reveal mt-3 font-display text-[10px] uppercase tracking-[0.42em] text-gold-burnished sm:mt-4 sm:text-xs">
+            <p className="invitation-reveal mt-3 font-display text-[11px] uppercase tracking-[0.42em] text-gold-burnished sm:mt-4 sm:text-xs">
               THE WEDDING OF
             </p>
 
             <h1 className="mt-5 flex flex-col items-center font-serif font-medium leading-[0.92] tracking-[0.015em] text-burgundy-900 sm:mt-6">
-              <span className="invitation-reveal whitespace-nowrap text-[clamp(2.35rem,8.5vw,5.5rem)]">{WEDDING_CONFIG.couple.groomFullName}</span>
+              <span className="invitation-reveal whitespace-nowrap text-[clamp(2.25rem,10vw,2.75rem)] sm:text-[clamp(2.35rem,8.5vw,5.5rem)]">{WEDDING_CONFIG.couple.groomFullName}</span>
               <span className="invitation-reveal my-1 font-script text-[clamp(2rem,5vw,3.25rem)] leading-none text-gold-antique">&amp;</span>
-              <span className="invitation-reveal whitespace-nowrap text-[clamp(2.35rem,8.5vw,5.5rem)]">{WEDDING_CONFIG.couple.brideFullName}</span>
+              <span className="invitation-reveal whitespace-nowrap text-[clamp(2.25rem,10vw,2.75rem)] sm:text-[clamp(2.35rem,8.5vw,5.5rem)]">{WEDDING_CONFIG.couple.brideFullName}</span>
             </h1>
 
             <div className="invitation-reveal my-5 w-full max-w-xs sm:my-6">
               <ToranDivider className="mx-auto w-full" />
             </div>
 
-            <p className="invitation-reveal max-w-xl font-serif text-base leading-relaxed text-ink-secondary sm:text-xl">
+            <p className="invitation-reveal max-w-xl font-serif text-lg leading-relaxed text-ink-secondary sm:text-xl">
               {WEDDING_CONFIG.invitation.blessingsIntro}
             </p>
 
-            <div className="invitation-reveal mt-6 space-y-1.5 font-display text-[10px] uppercase tracking-[0.22em] text-gold-burnished sm:mt-7 sm:text-xs sm:tracking-[0.28em]">
+            <div className="invitation-reveal mt-6 space-y-1.5 font-display text-xs uppercase tracking-[0.22em] text-gold-burnished sm:mt-7 sm:tracking-[0.28em]">
               <p>Sunday</p>
-              <p className="text-lg tracking-[0.16em] text-burgundy-800 sm:text-xl">24 January 2027</p>
-              <p className="mt-2 font-sans text-[11px] normal-case tracking-wide text-ink-secondary sm:text-sm">Serenity Grove, Mysore</p>
+              <p className="text-xl tracking-[0.16em] text-burgundy-800">24 January 2027</p>
+              <p className="mt-2 font-sans text-xs normal-case tracking-wide text-ink-secondary sm:text-sm">{WEDDING_CONFIG.venue.city}</p>
             </div>
 
             <div className="invitation-reveal mt-6 w-44 opacity-70 sm:mt-7">
