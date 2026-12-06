@@ -71,7 +71,7 @@ export const WEDDING_CONFIG = {
     fullName: 'Serenity Grove, Mysore',
     locationDescription: 'Mysore, near the base of Chamundi Hill, Karnataka, India.',
     fullLocation: 'Serenity Grove, Mysore, near the base of Chamundi Hill, Karnataka, India.',
-    mapsUrl: 'https://maps.app.goo.gl/U4LLonpAy93VYczm9?g_st=ac',
+    mapsUrl: 'https://www.google.com/maps/place/The+Serenity+Grove,+295,+Maharanapratap+Road,+Nazarbad,+Mysuru,+Karnataka+570010/data=!4m2!3m1!1s0x3baf6f005f346d39:0x2fb727da39fa65e5!18m1!1e1',
     embedUrl:
       import.meta.env.VITE_GOOGLE_MAPS_EMBED_URL ||
       'https://maps.google.com/maps?q=Serenity+Grove,+Mysore&t=&z=15&ie=UTF8&iwloc=&output=embed',
