@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { WEDDING_CONFIG } from '../../config/wedding';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
@@ -16,6 +16,7 @@ interface HeroSectionProps {
 
 interface ParchmentRevealProps extends HeroSectionProps {
   reducedMotion: boolean;
+  onRevealComplete: () => void;
 }
 
 /** One animated object: printed artwork shares the paper mask; rods follow its reveal edges. */
@@ -27,6 +28,7 @@ const ParchmentReveal: React.FC<ParchmentRevealProps> = ({
   onSettle,
   onSkipAnimation,
   reducedMotion,
+  onRevealComplete,
 }) => {
   const objectRef = useRef<HTMLDivElement | null>(null);
   const paperRef = useRef<HTMLDivElement | null>(null);
@@ -46,6 +48,7 @@ const ParchmentReveal: React.FC<ParchmentRevealProps> = ({
     if (!object || !paper || !topRoll || !bottomRoll) {
       setIsAnimating(false);
       setIsOpen(true);
+      onRevealComplete();
       return;
     }
 
@@ -61,6 +64,7 @@ const ParchmentReveal: React.FC<ParchmentRevealProps> = ({
       paper.style.clipPath = 'inset(0% 0 0%)';
       setIsAnimating(false);
       setIsOpen(true);
+      onRevealComplete();
       return;
     }
 
@@ -91,6 +95,7 @@ const ParchmentReveal: React.FC<ParchmentRevealProps> = ({
         onComplete: () => {
           setIsAnimating(false);
           setIsOpen(true);
+          onRevealComplete();
         },
       });
       timelineRef.current = timeline;
@@ -121,7 +126,7 @@ const ParchmentReveal: React.FC<ParchmentRevealProps> = ({
       applyProgressRef.current = null;
       ctx.revert();
     };
-  }, [onGrandCascade, onInvitationTextReveal, onParchmentOpening, onParchmentProgress, onSettle, reducedMotion]);
+  }, [onGrandCascade, onInvitationTextReveal, onParchmentOpening, onParchmentProgress, onRevealComplete, onSettle, reducedMotion]);
 
   const skipAnimation = () => {
     onSkipAnimation();
@@ -129,6 +134,7 @@ const ParchmentReveal: React.FC<ParchmentRevealProps> = ({
     applyProgressRef.current?.(1);
     setIsAnimating(false);
     setIsOpen(true);
+    onRevealComplete();
   };
 
   return (
@@ -137,7 +143,7 @@ const ParchmentReveal: React.FC<ParchmentRevealProps> = ({
         <div
           ref={paperRef}
           style={{ clipPath: reducedMotion ? 'inset(0% 0 0%)' : 'inset(50% 0 50%)' }}
-          className="parchment-surface royal-engraved-frame relative isolate z-0 flex min-h-[620px] flex-col items-center justify-center overflow-hidden px-6 py-14 text-center sm:min-h-[700px] sm:px-16 sm:py-20"
+          className="parchment-surface royal-engraved-frame relative isolate z-0 flex min-h-[min(620px,calc(100svh-32px))] min-w-0 flex-col items-center justify-center overflow-hidden px-4 py-7 text-center sm:min-h-[700px] sm:px-16 sm:py-20"
         >
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(255,255,255,0.2),transparent_58%)]" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-8 top-8 z-0 h-px bg-gradient-to-r from-transparent via-gold-antique/60 to-transparent sm:inset-x-14 sm:top-10" />
@@ -152,7 +158,7 @@ const ParchmentReveal: React.FC<ParchmentRevealProps> = ({
             className="absolute right-2 top-[26%] z-[2] h-8 w-6 -scale-x-100 opacity-40"
           />
 
-          <div className="relative z-10 flex w-full flex-col items-center">
+          <div className="relative z-10 flex w-full min-w-0 max-w-full flex-col items-center px-1">
             <div className="invitation-reveal relative flex h-[100px] w-[114px] items-center justify-center drop-shadow-[0_8px_18px_rgba(90,67,35,0.2)] sm:h-[130px] sm:w-[144px]">
               <RoyalBackdrop kind="mandala" className="absolute left-1/2 top-1/2 z-0 h-[88px] w-[88px] -translate-x-1/2 -translate-y-1/2 opacity-[0.18] sm:h-[110px] sm:w-[110px] sm:opacity-[0.22]" />
               <img
@@ -167,27 +173,27 @@ const ParchmentReveal: React.FC<ParchmentRevealProps> = ({
               THE WEDDING OF
             </p>
 
-            <h1 className="mt-5 flex flex-col items-center font-serif font-medium leading-[0.92] tracking-[0.015em] text-burgundy-900 sm:mt-6">
-              <span className="invitation-reveal whitespace-nowrap text-[clamp(2.25rem,10vw,2.75rem)] sm:text-[clamp(2.35rem,8.5vw,5.5rem)]">{WEDDING_CONFIG.couple.groomFullName}</span>
+            <h1 className="mt-4 flex w-full min-w-0 max-w-full flex-col items-center font-serif font-medium leading-[0.92] tracking-[0.015em] text-burgundy-900 sm:mt-6">
+              <span className="invitation-reveal max-w-full break-words text-[clamp(1.9rem,9.5vw,2.8rem)] sm:text-[clamp(2.35rem,8.5vw,5.5rem)]">{WEDDING_CONFIG.couple.groomFullName}</span>
               <span className="invitation-reveal my-1 font-script text-[clamp(2rem,5vw,3.25rem)] leading-none text-gold-antique">&amp;</span>
-              <span className="invitation-reveal whitespace-nowrap text-[clamp(2.25rem,10vw,2.75rem)] sm:text-[clamp(2.35rem,8.5vw,5.5rem)]">{WEDDING_CONFIG.couple.brideFullName}</span>
+              <span className="invitation-reveal max-w-full break-words text-[clamp(1.9rem,9.5vw,2.8rem)] sm:text-[clamp(2.35rem,8.5vw,5.5rem)]">{WEDDING_CONFIG.couple.brideFullName}</span>
             </h1>
 
-            <div className="invitation-reveal my-5 w-full max-w-xs sm:my-6">
+            <div className="invitation-reveal my-4 w-full max-w-xs sm:my-3">
               <ToranDivider className="mx-auto w-full" />
             </div>
 
-            <p className="invitation-reveal max-w-xl font-serif text-lg leading-relaxed text-ink-secondary sm:text-xl">
+            <p className="invitation-reveal w-full min-w-0 max-w-xl break-words font-serif text-base leading-relaxed text-ink-secondary sm:text-xl">
               {WEDDING_CONFIG.invitation.blessingsIntro}
             </p>
 
-            <div className="invitation-reveal mt-6 space-y-1.5 font-display text-xs uppercase tracking-[0.22em] text-gold-burnished sm:mt-7 sm:tracking-[0.28em]">
+            <div className="invitation-reveal mt-4 w-full min-w-0 max-w-full space-y-1.5 break-words font-display text-xs uppercase tracking-[0.16em] text-gold-burnished sm:mt-3 sm:tracking-[0.28em]">
               <p>Sunday</p>
-              <p className="text-xl tracking-[0.16em] text-burgundy-800">24 January 2027</p>
+              <p className="text-lg tracking-[0.1em] text-burgundy-800 sm:text-xl sm:tracking-[0.16em]">24 January 2027</p>
               <p className="mt-2 font-sans text-xs normal-case tracking-wide text-ink-secondary sm:text-sm">{WEDDING_CONFIG.venue.city}</p>
             </div>
 
-            <div className="invitation-reveal mt-6 w-44 opacity-70 sm:mt-7">
+            <div className="invitation-reveal mt-4 w-full max-w-44 opacity-70 sm:mt-7">
               <LeheriyaBorderAccent className="h-3 w-full" />
             </div>
           </div>
@@ -205,6 +211,7 @@ const ParchmentReveal: React.FC<ParchmentRevealProps> = ({
           className="scroll-rod scroll-rod-bottom absolute bottom-0 left-0 z-20 h-7 sm:h-9"
         />
       </div>
+
 
       {isAnimating && !isOpen && (
         <button
@@ -229,12 +236,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onSkipAnimation,
 }) => {
   const reducedMotion = useReducedMotion();
+  const [hasOpened, setHasOpened] = useState(reducedMotion);
+  const [hasScrolled, setHasScrolled] = useState(false);
+  const markOpened = useCallback(() => setHasOpened(true), []);
+
+  useEffect(() => {
+    const updateScrollState = () => setHasScrolled(window.scrollY > 16);
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    return () => window.removeEventListener('scroll', updateScrollState);
+  }, []);
 
   return (
     <section
       id="invitation"
       aria-label="Wedding invitation"
-      className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden px-3 py-12 sm:px-6 sm:py-16"
+      className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden px-3 py-4 sm:px-6 sm:py-4"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_38%,rgba(234,211,156,0.16),transparent_64%),linear-gradient(180deg,rgba(72,20,33,0.035),transparent_23%,transparent_78%,rgba(72,20,33,0.045))]" />
       <RoyalBackdrop kind="jaali" className="absolute inset-0 z-0 opacity-[0.08] sm:opacity-[0.12]" />
@@ -247,8 +264,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           onSettle={onSettle}
           onSkipAnimation={onSkipAnimation}
           reducedMotion={reducedMotion}
+          onRevealComplete={markOpened}
         />
       </div>
+      {hasOpened && !hasScrolled && (
+        <button
+          type="button"
+          onClick={() => document.getElementById('our-story')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          className="absolute bottom-[calc(100%-100svh+12px+env(safe-area-inset-bottom))] left-1/2 z-[60] inline-flex min-h-11 w-fit -translate-x-1/2 items-center justify-center gap-2 rounded-full border border-gold-antique/50 bg-ivory-50/95 px-5 py-2 font-display text-[11px] font-semibold uppercase tracking-[0.24em] text-burgundy-800 shadow-[0_4px_18px_rgba(54,16,26,0.18)] backdrop-blur-sm transition-colors hover:border-gold-antique focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-antique sm:text-xs"
+          aria-label="Scroll down to our story"
+        >
+          <span>SCROLL DOWN</span>
+          <span className="scroll-down-arrow" aria-hidden="true">&#8595;</span>
+        </button>
+      )}
     </section>
   );
 };

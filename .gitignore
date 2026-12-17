@@ -6,3 +6,8 @@ dist/
 !.env.example
 *.tsbuildinfo
 .DS_Store
+.browser-check/
+.browser-check-mobile/
+.edge-desktop/
+.edge-mobile/
+desktop-check.png

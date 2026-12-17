@@ -214,6 +214,16 @@
 
 .parchment-scroll-shell { perspective: 1400px; transform-style: preserve-3d; }
 
+@keyframes scroll-down-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+.scroll-down-arrow {
+  display: inline-block;
+  animation: scroll-down-bounce 1.8s ease-in-out infinite;
+}
+
 .scroll-rod {
   border: 1px solid rgba(113, 80, 35, 0.46);
   border-radius: 999px;
@@ -275,6 +285,7 @@
   }
 
   .foil-shimmer-track::after { animation: none !important; }
+  .scroll-down-arrow { animation: none; }
   .royal-card { transition: none; }
   .royal-card:hover { transform: none; }
   .royal-event-card { transition: none; }

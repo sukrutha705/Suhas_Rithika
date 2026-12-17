@@ -16,9 +16,9 @@ export const MUSIC_ASSET_PATH: string = '';
 export const WEDDING_CONFIG = {
   tagline: 'Two hearts, two families, two beautiful traditions — one forever.',
   couple: {
-    groomFullName: 'Suhas',
+    groomFullName: 'Suhas K',
     brideFullName: 'Rithika',
-    groomShort: 'Suhas',
+    groomShort: 'Suhas K',
     brideShort: 'Rithika',
     groomHeritage: 'Maharashtrian Heritage',
     brideHeritage: 'Rajasthani Heritage',
@@ -62,7 +62,7 @@ export const WEDDING_CONFIG = {
     targetIsoIst: '2027-01-24T11:20:00+05:30',
     startedHeading: 'The Celebration Has Begun',
     startedMessage:
-      'With gratitude and joy, Suhas & Rithika welcome you to Mysore.',
+      'With gratitude and joy, Suhas K & Rithika welcome you to Mysore.',
   },
   venue: {
     eyebrow: 'Venue & Directions',
@@ -70,7 +70,7 @@ export const WEDDING_CONFIG = {
     city: 'Mysore',
     fullName: 'Serenity Grove, Mysore',
     locationDescription: 'Mysore, near the base of Chamundi Hill, Karnataka, India.',
-    fullLocation: 'Serenity Grove, Mysore, near the base of Chamundi Hill, Karnataka, India.',
+    fullLocation: 'Mysore, near the base of Chamundi Hill, Karnataka, India.',
     mapsUrl: 'https://www.google.com/maps/place/The+Serenity+Grove,+295,+Maharanapratap+Road,+Nazarbad,+Mysuru,+Karnataka+570010/data=!4m2!3m1!1s0x3baf6f005f346d39:0x2fb727da39fa65e5!18m1!1e1',
     embedUrl:
       import.meta.env.VITE_GOOGLE_MAPS_EMBED_URL ||
@@ -79,14 +79,14 @@ export const WEDDING_CONFIG = {
   },
   calendar: {
     buttonLabel: 'Add to My Calendar',
-    eventTitle: 'Wedding of Suhas & Rithika',
+    eventTitle: 'Wedding of Suhas K & Rithika',
     startIsoIst: '2027-01-24T11:20:00+05:30',
     endIsoIst: '2027-01-24T15:00:00+05:30',
     timezone: 'Asia/Kolkata',
     location:
-      'Serenity Grove, Mysore, near the base of Chamundi Hill, Karnataka, India.',
+      'Mysore, near the base of Chamundi Hill, Karnataka, India.',
     description:
-      'Join us to celebrate the wedding of Suhas and Rithika. Muhurtham at 11:20 AM, followed by the reception from 12:00 PM onwards.',
+      'Join us to celebrate the wedding of Suhas K and Rithika. Muhurtham at 11:20 AM, followed by the reception from 12:00 PM onwards.',
   },
   rsvp: {
     eyebrow: 'Kindly Respond',
